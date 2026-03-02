@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MusicPorto</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(to right,#202020,#202020);
+    color:white;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:#272626;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#b7d6ff;
+}
+
+.user{
+    font-weight:500;
+}
+
+.search-container{
+    text-align:center;
+    margin:30px;
+}
+
+.search-container input{
+    width:60%;
+    padding:14px;
+    border-radius:30px;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+.player{
+    width:100%;
+    max-width:800px;
+    margin:20px auto;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    background:#2d2e2e;
+    padding:15px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    text-align:center;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background:#292929;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎧 MusicPorto</div>
+    <div class="user">Usuario: PORTO</div>
+</header>
+
+<div class="search-container">
+    <input type="text" id="search" placeholder="Buscar canción...">
+</div>
+
+<div class="player" id="playerContainer">
+    <iframe style="border-radius:12px"
+    src="https://open.spotify.com/embed/track/5UWwZ5lm5PKu6eKsHAGxOk"
+    width="100%" height="352"
+    frameBorder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+</div>
+
+<div class="grid" id="songGrid"></div>
+
+<script>
+
+const songs = [
+{ id:"5UWwZ5lm5PKu6eKsHAGxOk", title:"Foo Fighters - Everlong" },
+{ id:"70LcF31zb1H0PyJoS1Sx1r", title:"Radiohead - Creep" },
+{ id:"5ghIJDpPoe3CfHMGu71E6T", title:"Nirvana - Smells Like Teen Spirit" },
+{ id:"48UPSzbZjgc449aqz8bxox", title:"RHCP - Californication" },
+{ id:"0d28khcov6AiegSCpG5TuT", title:"Gorillaz - Feel Good Inc" },
+{ id:"3YPjTp8j1SgNV8K6T0ODm3", title:"The Strokes - Last Nite" },
+{ id:"5XeFesFbtLpXzIVDNQP22n", title:"Arctic Monkeys - I Wanna Be Yours" },
+{ id:"3skn2lauGk7Dx6bVIt5DVj", title:"Muse - Starlight" },
+{ id:"60a0Rd6pjrkxjPbaKzXjfq", title:"Linkin Park - In The End" },
+{ id:"5wQnmLuC1W7ATsArWACrgW", title:"My Chemical Romance - Welcome to  the Black Parade" }
+];
+
+const grid = document.getElementById("songGrid");
+const playerContainer = document.getElementById("playerContainer");
+
+function loadSongs(list){
+    grid.innerHTML="";
+    list.forEach(song=>{
+        const card=document.createElement("div");
+        card.classList.add("card");
+        card.textContent=song.title;
+
+        card.onclick=()=>{
+            playerContainer.innerHTML=`
+            <iframe style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/${song.id}"
+            width="100%" height="352"
+            frameBorder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+            </iframe>`;
+            window.scrollTo({top:0, behavior:'smooth'});
+        };
+
+        grid.appendChild(card);
+    });
+}
+
+loadSongs(songs);
+
+document.getElementById("search").addEventListener("input",function(){
+    const value=this.value.toLowerCase();
+    const filtered=songs.filter(s=>s.title.toLowerCase().includes(value));
+    loadSongs(filtered);
+});
+
+</script>
+
+</body>
+</html>
